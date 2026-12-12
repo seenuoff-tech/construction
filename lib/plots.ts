@@ -5,13 +5,22 @@ import plotData from '../data/plots.json';
 export interface Plot {
   slug: string;
   name: string;
+  projectName?: string;
+  builder?: string;
   aboutText: string;
   images: string[];
   pdf: string | null;
   location?: string;
+  type?: string;
   sizeRange?: string;
   approvals?: string;
+  reraApproved?: boolean;
+  handOverDate?: string;
   price?: string;
+  projectSize?: string;
+  totalUnits?: string;
+  category?: 'ongoing' | 'new-launch' | 'ready-to-move';
+  propertyType?: 'Plots';
 }
 
 export function getPlots(): Plot[] {
@@ -27,10 +36,13 @@ export function getPlots(): Plot[] {
 
   const slugCount: Record<string, number> = {};
 
-  return plotData.map(meta => {
-    let baseSlug = meta.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  return (plotData as any[]).map(meta => {
+    let baseSlug = String(meta.name || 'property')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
     if (!baseSlug) baseSlug = 'property';
-    
+
     if (slugCount[baseSlug] === undefined) {
       slugCount[baseSlug] = 1;
     } else {
@@ -42,26 +54,30 @@ export function getPlots(): Plot[] {
     let aboutText = '';
     let images: string[] = [];
     let pdf: string | null = null;
-    
-    const mNameClean = meta.name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-    const matchingFolder = folders.find(folderName => {
-      const folderClean = folderName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      return folderClean.includes(mNameClean) || mNameClean.includes(folderClean);
-    });
+
+    let matchingFolder: string | undefined = meta.folderName && folders.includes(meta.folderName)
+      ? meta.folderName
+      : undefined;
+
+    if (!matchingFolder) {
+      const mNameClean = String(meta.name || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      matchingFolder = folders.find(folderName => {
+        const folderClean = folderName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        return folderClean === mNameClean || folderClean.includes(mNameClean) || mNameClean.includes(folderClean);
+      });
+    }
 
     if (matchingFolder) {
       const folderPath = path.join(plotsDir, matchingFolder);
-      
       const aboutPath = path.join(folderPath, 'ABOUT.txt');
       if (fs.existsSync(aboutPath)) {
-        aboutText = fs.readFileSync(aboutPath, 'utf8');
-        aboutText = aboutText.replace(/[🌟🔗📍]/g, '');
+        aboutText = fs.readFileSync(aboutPath, 'utf8').replace(/[🌟🔗📍]/g, '');
       }
 
       const files = fs.readdirSync(folderPath);
       images = files
-        .filter(f => f.match(/\.(jpg|jpeg|png|gif|webp)$/i))
-        .map(img => `/plots_data/${encodeURIComponent(matchingFolder)}/${encodeURIComponent(img)}`);
+        .filter(f => /\.(jpg|jpeg|png|gif|webp|avif)$/i.test(f))
+        .map(img => `/plots_data/${encodeURIComponent(matchingFolder!)}/${encodeURIComponent(img)}`);
 
       const pdfFile = files.find(f => f.toLowerCase().endsWith('.pdf'));
       if (pdfFile) {
@@ -72,18 +88,26 @@ export function getPlots(): Plot[] {
     return {
       slug,
       name: meta.name || 'Unknown',
+      projectName: meta.projectName || meta.name,
+      builder: meta.builder || String(meta.name || '').split(' ')[0],
       aboutText,
       images,
       pdf,
-      location: meta.location || 'Contact for details',
+      location: meta.location || 'Chennai',
+      type: meta.type || 'Residential Plots',
       sizeRange: meta.size || 'Various Sizes',
       approvals: meta.approvals || 'Pending',
-      price: (meta as any).price || '',
+      reraApproved: Boolean(meta.reraApproved ?? /RERA/i.test(meta.approvals || '')),
+      handOverDate: meta.handover || 'RTB',
+      price: meta.price || 'Price on Request',
+      projectSize: meta.projectSize || '',
+      totalUnits: String(meta.totalUnits || ''),
+      category: (meta.category || 'ready-to-move') as 'ongoing' | 'new-launch' | 'ready-to-move',
+      propertyType: 'Plots',
     };
   });
 }
 
 export function getPlotBySlug(slug: string): Plot | undefined {
-  const plots = getPlots();
-  return plots.find(p => p.slug === slug);
+  return getPlots().find(p => p.slug === slug);
 }

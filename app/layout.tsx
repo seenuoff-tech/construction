@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Outfit } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import FloatingContact from '@/components/FloatingContact';
@@ -7,11 +7,16 @@ import Footer from '@/components/Footer';
 import EntryPopup from '@/components/EntryPopup';
 import AdminHider from '@/components/AdminHider';
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-poppins',
+});
 
 export const metadata: Metadata = {
-  title: 'Luxury Architecture',
-  description: 'Awwwards-winning cinematic construction, architecture and real-estate website.',
+  title: 'Avishtra Realtors | Real Estate Consultants in Chennai',
+  description:
+    'Find luxury apartments, villas, and residential plots in Chennai from top builders including Brigade, TVS, DRA, Radiance, Puravankara, Sobha, Prestige, and more.',
 };
 
 export default function RootLayout({
@@ -21,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} font-sans bg-black text-white antialiased`}>
+      <body className={`${poppins.className} bg-white text-gray-900 antialiased`}>
         <AdminHider>
           <Navbar />
         </AdminHider>

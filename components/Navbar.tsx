@@ -1,20 +1,32 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
+import { useScroll, useMotionValueEvent, AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
-import { Building2, HeadphonesIcon, Menu, X, ChevronDown } from 'lucide-react';
+import {
+  Phone,
+  Menu,
+  X,
+  ChevronDown,
+  FileText,
+  Mail,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+  Building2,
+  Home,
+  MapPin,
+} from 'lucide-react';
 
 export default function Navbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
-  // Mobile accordion state
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50);
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsScrolled(latest > 30);
   });
 
   const toggleAccordion = (item: string) => {
@@ -22,173 +34,268 @@ export default function Navbar() {
   };
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 transition-all duration-500 ${
-        isScrolled ? 'bg-white shadow-md' : 'bg-white'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 1, ease: 'easeOut' }}
-    >
-      {/* LEFT: Logo */}
-      <div className="flex-1 lg:flex-none">
-        <Link href="/" className="flex items-center">
-          <img src="/img/logo.png" alt="Avishtra Realtors" className="h-10 lg:h-14 w-auto object-contain" />
-        </Link>
-      </div>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Top Dark Navy Utility Bar */}
+      <div className="bg-[#142B6D] text-white text-xs py-2 px-4 lg:px-8 hidden md:block">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="w-6 h-6 rounded bg-white/10 hover:bg-[#FBB150] hover:text-[#142B6D] flex items-center justify-center transition-colors"
+            >
+              <Facebook className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-6 h-6 rounded bg-white/10 hover:bg-[#FBB150] hover:text-[#142B6D] flex items-center justify-center transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-6 h-6 rounded bg-white/10 hover:bg-[#FBB150] hover:text-[#142B6D] flex items-center justify-center transition-colors"
+            >
+              <Instagram className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="w-6 h-6 rounded bg-white/10 hover:bg-[#FBB150] hover:text-[#142B6D] flex items-center justify-center transition-colors"
+            >
+              <Youtube className="w-3.5 h-3.5" />
+            </a>
+          </div>
 
-        {/* CENTER: Desktop Navigation Menu */}
-      <div className="hidden lg:flex flex-1 justify-center space-x-10 items-center">
-        <div className="relative group">
-          <span className="text-sm font-semibold tracking-wide text-gray-800 hover:text-gold-500 transition-colors cursor-pointer py-4 flex items-center">
-            Apartments
-            <ChevronDown className="w-4 h-4 ml-1 opacity-60" />
-          </span>
-          <div className="absolute top-full mt-0 left-0 hidden group-hover:flex flex-col bg-white p-4 min-w-[200px] border border-gray-100 rounded-b shadow-xl z-50">
-            <Link href="/apartments/new-launches" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">New Launches</Link>
-            <Link href="/apartments/ongoing" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">On going</Link>
-            <Link href="#" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">Ready to move</Link>
+          <div className="flex items-center space-x-6 font-medium">
+            <Link
+              href="/post-requirement"
+              className="flex items-center gap-1.5 hover:text-[#FBB150] transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#FBB150]" />
+              <span>Post Requirement</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="flex items-center gap-1.5 hover:text-[#FBB150] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#FBB150]" />
+              <span>Contact us</span>
+            </Link>
           </div>
         </div>
-        
-        <div className="relative group">
-          <span className="text-sm font-semibold tracking-wide text-gray-800 hover:text-gold-500 transition-colors cursor-pointer py-4 flex items-center">
-            Villas
-            <ChevronDown className="w-4 h-4 ml-1 opacity-60" />
-          </span>
-          <div className="absolute top-full mt-0 left-0 hidden group-hover:flex flex-col bg-white p-4 min-w-[200px] border border-gray-100 rounded-b shadow-xl z-50">
-            <Link href="/villas/new-launches" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">New launches</Link>
-            <Link href="/villas/ongoing" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">Ongoing</Link>
-            <Link href="#" className="block text-gray-700 hover:text-gold-500 py-2 text-sm font-medium transition-colors">Ready to move</Link>
+      </div>
+
+      {/* Main White Sticky Navbar */}
+      <nav
+        className={`bg-white transition-shadow duration-300 border-b border-gray-100 ${
+          isScrolled ? 'shadow-md' : 'shadow-sm'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center shrink-0">
+            <img
+              src="/img/logo.png"
+              alt="Avishtra Realtors"
+              className="h-11 lg:h-14 w-auto object-contain"
+            />
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <div className="hidden lg:flex items-center space-x-7 text-[13px] font-semibold tracking-wider text-[#142B6D]">
+            <Link href="/about" className="hover:text-[#FBB150] transition-colors uppercase py-2">
+              About Us
+            </Link>
+
+            {/* Properties Megamenu Dropdown */}
+            <div className="relative group">
+              <Link
+                href="/projects"
+                className="flex items-center gap-1 hover:text-[#FBB150] transition-colors uppercase py-6"
+              >
+                <span>Properties</span>
+                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </Link>
+              <div className="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:grid grid-cols-3 gap-6 bg-white p-6 w-[560px] border border-gray-100 rounded-b-xl shadow-2xl z-50">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#142B6D] border-b border-gray-100 pb-2 mb-2 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#FBB150]" />
+                    Apartments
+                  </h4>
+                  <ul className="space-y-1.5 text-sm font-normal text-gray-600">
+                    <li>
+                      <Link href="/apartments/new-launches" className="block py-1 hover:text-[#FBB150]">
+                        New Launches
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/apartments/ongoing" className="block py-1 hover:text-[#FBB150]">
+                        Ongoing / Under Construction
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/apartments/ready-to-move" className="block py-1 hover:text-[#FBB150]">
+                        Ready to Move
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#142B6D] border-b border-gray-100 pb-2 mb-2 flex items-center gap-1.5">
+                    <Home className="w-3.5 h-3.5 text-[#FBB150]" />
+                    Villas
+                  </h4>
+                  <ul className="space-y-1.5 text-sm font-normal text-gray-600">
+                    <li>
+                      <Link href="/villas/new-launches" className="block py-1 hover:text-[#FBB150]">
+                        New Launches
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/villas/ongoing" className="block py-1 hover:text-[#FBB150]">
+                        Ongoing Villas
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/villas/ready-to-move" className="block py-1 hover:text-[#FBB150]">
+                        Ready to Move
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#142B6D] border-b border-gray-100 pb-2 mb-2 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#FBB150]" />
+                    Plots & All
+                  </h4>
+                  <ul className="space-y-1.5 text-sm font-normal text-gray-600">
+                    <li>
+                      <Link href="/plots" className="block py-1 hover:text-[#FBB150]">
+                        Residential Plots
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/projects" className="block py-1 font-semibold text-[#142B6D] hover:text-[#FBB150]">
+                        All Properties →
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <Link href="/services" className="hover:text-[#FBB150] transition-colors uppercase py-2">
+              Services
+            </Link>
+            <Link href="/#localities" className="hover:text-[#FBB150] transition-colors uppercase py-2">
+              Locations
+            </Link>
+            <Link href="/contact" className="hover:text-[#FBB150] transition-colors uppercase py-2">
+              Contact Us
+            </Link>
+          </div>
+
+          {/* Right CTA Phone Button */}
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:+919363726148"
+              className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-[#FBB150] hover:bg-[#e59b38] text-white text-xs lg:text-sm font-bold rounded-md shadow transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              <span>+91 93637 26148</span>
+            </a>
+
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle Menu"
+              className="lg:hidden p-2 rounded-md bg-[#FBB150] text-white hover:bg-[#e59b38] transition-colors"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
         </div>
-        
-        <Link href="/plots" className="text-sm font-semibold tracking-wide text-gray-800 hover:text-gold-500 transition-colors">Plots</Link>
-        <Link href="/about" className="text-sm font-semibold tracking-wide text-gray-800 hover:text-gold-500 transition-colors">About Us</Link>
-      </div>
+      </nav>
 
-      {/* RIGHT: Action Buttons */}
-      <div className="flex justify-end items-center space-x-1.5 lg:space-x-4 lg:flex-1">
-        
-        {/* DESKTOP BUTTONS */}
-        <div className="hidden lg:flex items-center space-x-4">
-          <Link href="/post-requirement" className="flex items-center gap-2 px-5 py-2.5 bg-[#FBB150] text-white text-sm font-semibold tracking-wide rounded shadow-md hover:opacity-90 transition-opacity">
-            <Building2 className="w-4 h-4" />
-            <span>Post Requirement</span>
-          </Link>
-          <a href="tel:+919363726148" className="flex items-center gap-2 px-5 py-2.5 bg-[#FBB150] text-white text-sm font-semibold tracking-wide rounded shadow-md hover:bg-[#e19f48] transition-colors">
-            <HeadphonesIcon className="w-4 h-4" />
-            <span>+91 93637 26148</span>
-          </a>
-        </div>
-
-        {/* MOBILE BUTTONS (Matches screenshot) */}
-        <div className="flex lg:hidden items-center space-x-1.5">
-          <Link href="/post-requirement" className="flex items-center gap-1.5 px-2 py-1 bg-[#FBB150] text-white rounded shadow-sm">
-            <Building2 className="w-4 h-4" />
-            <span className="text-[10px] font-bold leading-tight text-left">Post<br/>Requirement</span>
-          </Link>
-          
-          <a href="tel:+919363726148" className="flex items-center justify-center w-8 h-8 bg-[#FBB150] text-white rounded shadow-sm hover:bg-[#e19f48]">
-            <HeadphonesIcon className="w-4 h-4" />
-          </a>
-          
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)} 
-            className="flex items-center justify-center w-8 h-8 bg-white text-[#142B6D] rounded shadow-sm border border-gray-200"
-          >
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-
-      </div>
-
-      {/* MOBILE MENU OVERLAY (Sidebar) */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.5 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 bg-black z-[60] lg:hidden"
-            />
-            
-            {/* Sidebar */}
-            <motion.div 
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl z-[70] flex flex-col lg:hidden overflow-y-auto"
-            >
-              {/* Header inside Sidebar */}
-              <div className="flex items-center justify-between p-4 border-b border-gray-100 mt-2">
-                <img src="/img/logo.png" alt="Avishtra Realtors" className="h-12 w-auto object-contain" />
-                <button 
-                  onClick={() => setIsMenuOpen(false)} 
-                  className="flex items-center justify-center w-10 h-10 bg-[#FBB150] text-[#142B6D] rounded shadow-sm"
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-white border-b border-gray-200 shadow-xl overflow-hidden max-h-[80vh] overflow-y-auto"
+          >
+            <div className="px-6 py-5 space-y-3 text-sm font-semibold text-[#142B6D]">
+              <Link href="/about" onClick={() => setIsMenuOpen(false)} className="block py-2 border-b border-gray-100">
+                About Us
+              </Link>
+
+              <div className="border-b border-gray-100 pb-2">
+                <button
+                  onClick={() => toggleAccordion('apartments')}
+                  className="w-full flex items-center justify-between py-2"
                 >
-                  <X className="w-6 h-6" />
+                  <span>Apartments</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'apartments' ? 'rotate-180' : ''}`} />
                 </button>
+                {openAccordion === 'apartments' && (
+                  <div className="pl-4 space-y-2 py-2 font-normal text-gray-600">
+                    <Link href="/apartments/new-launches" onClick={() => setIsMenuOpen(false)} className="block py-1">New Launches</Link>
+                    <Link href="/apartments/ongoing" onClick={() => setIsMenuOpen(false)} className="block py-1">Ongoing</Link>
+                    <Link href="/apartments/ready-to-move" onClick={() => setIsMenuOpen(false)} className="block py-1">Ready to Move</Link>
+                  </div>
+                )}
               </div>
 
-              {/* Links */}
-              <div className="flex flex-col py-2 pb-24">
-                <Link href="/" onClick={() => setIsMenuOpen(false)} className="px-6 py-4 text-lg font-medium text-[#142B6D] border-b border-gray-100">
-                  Home
-                </Link>
-                <Link href="/about" onClick={() => setIsMenuOpen(false)} className="px-6 py-4 text-lg font-medium text-[#142B6D] border-b border-gray-100">
-                  About Us
-                </Link>
-                
-                {/* Apartments */}
-                <div>
-                  <button 
-                    onClick={() => toggleAccordion('apartments')}
-                    className="flex items-center justify-between w-full px-6 py-4 text-lg font-medium text-[#142B6D] border-b border-gray-100"
-                  >
-                    Apartments
-                    <ChevronDown className={`w-6 h-6 text-[#5b9e28] transition-transform ${openAccordion === 'apartments' ? 'rotate-180' : ''}`} />
-                  </button>
-                  {openAccordion === 'apartments' && (
-                    <div className="flex flex-col bg-gray-50 border-b border-gray-100">
-                      <Link href="/apartments/new-launches" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600 border-b border-gray-100/50">New Launches</Link>
-                      <Link href="/apartments/ongoing" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600 border-b border-gray-100/50">On going</Link>
-                      <Link href="#" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600">Ready to move</Link>
-                    </div>
-                  )}
-                </div>
-
-                {/* Villas */}
-                <div>
-                  <button 
-                    onClick={() => toggleAccordion('villas')}
-                    className="flex items-center justify-between w-full px-6 py-4 text-lg font-medium text-[#142B6D] border-b border-gray-100"
-                  >
-                    Villas
-                    <ChevronDown className={`w-6 h-6 text-[#5b9e28] transition-transform ${openAccordion === 'villas' ? 'rotate-180' : ''}`} />
-                  </button>
-                  {openAccordion === 'villas' && (
-                    <div className="flex flex-col bg-gray-50 border-b border-gray-100">
-                      <Link href="/villas/new-launches" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600 border-b border-gray-100/50">New launches</Link>
-                      <Link href="/villas/ongoing" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600 border-b border-gray-100/50">Ongoing</Link>
-                      <Link href="#" onClick={() => setIsMenuOpen(false)} className="px-10 py-3 text-base text-gray-600">Ready to move</Link>
-                    </div>
-                  )}
-                </div>
-
-                <Link href="/plots" onClick={() => setIsMenuOpen(false)} className="px-6 py-4 text-lg font-medium text-[#142B6D] border-b border-gray-100">
-                  New Plots
-                </Link>
+              <div className="border-b border-gray-100 pb-2">
+                <button
+                  onClick={() => toggleAccordion('villas')}
+                  className="w-full flex items-center justify-between py-2"
+                >
+                  <span>Villas</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'villas' ? 'rotate-180' : ''}`} />
+                </button>
+                {openAccordion === 'villas' && (
+                  <div className="pl-4 space-y-2 py-2 font-normal text-gray-600">
+                    <Link href="/villas/new-launches" onClick={() => setIsMenuOpen(false)} className="block py-1">New Launches</Link>
+                    <Link href="/villas/ongoing" onClick={() => setIsMenuOpen(false)} className="block py-1">Ongoing</Link>
+                    <Link href="/villas/ready-to-move" onClick={() => setIsMenuOpen(false)} className="block py-1">Ready to Move</Link>
+                  </div>
+                )}
               </div>
-            </motion.div>
-          </>
+
+              <Link href="/plots" onClick={() => setIsMenuOpen(false)} className="block py-2 border-b border-gray-100">
+                Plots
+              </Link>
+              <Link href="/projects" onClick={() => setIsMenuOpen(false)} className="block py-2 border-b border-gray-100">
+                All Properties
+              </Link>
+              <Link href="/services" onClick={() => setIsMenuOpen(false)} className="block py-2 border-b border-gray-100">
+                Services
+              </Link>
+              <Link href="/post-requirement" onClick={() => setIsMenuOpen(false)} className="block py-2 border-b border-gray-100">
+                Post Requirement
+              </Link>
+              <Link href="/contact" onClick={() => setIsMenuOpen(false)} className="block py-2">
+                Contact Us
+              </Link>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
-
-    </motion.nav>
+    </header>
   );
 }
